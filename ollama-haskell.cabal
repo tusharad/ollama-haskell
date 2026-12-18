@@ -116,7 +116,7 @@ library
     , text             >= 2.0 && < 3
     , time             >= 1.11 && < 2
     , unliftio-core    >= 0.2 && < 0.3
-    , mcp-server       >= 0.3 && < 0.4
+    , mcp-server       >= 0.4 && < 0.5
 
 test-suite ollama-haskell-test
   import: warnings, lang

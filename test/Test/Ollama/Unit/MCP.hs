@@ -3,9 +3,11 @@
 
 module Test.Ollama.Unit.MCP (tests) where
 
-import Data.Aeson ((.=))
+import Data.Aeson (Value (..), decodeStrict', (.=))
 import Data.Aeson.KeyMap qualified as KM
 import Data.Map.Strict qualified as Map
+import Data.Text qualified as T
+import Data.Text.Encoding (encodeUtf8)
 import MCP.Server.Types (
   Content (..),
   ContentImageData (..),
@@ -34,6 +36,7 @@ import Ollama.Types.Tool (
  )
 import Test.Tasty
 import Test.Tasty.HUnit
+import Test.Tasty.QuickCheck (testProperty)
 
 tests :: TestTree
 tests =
@@ -87,6 +90,10 @@ tests =
             (fn, args) = toolCallToMcpArgs call
         fn @?= "greet"
         lookup "name" args @?= Just "Alice"
+    , testProperty "mcpContentToToolOutput preserves unknown content as JSON" $ \payload ->
+        let obj = KM.fromList [("type", String "custom"), ("payload", String (T.pack payload))]
+            output = mcpContentToToolOutput (ContentUnknown obj)
+         in decodeStrict' (encodeUtf8 output) == Just (Object obj)
     , testCase "mcpContentToToolOutput extracts text from mcp-server Content" $ do
         let textContent = ContentText "Execution output"
         mcpContentToToolOutput textContent @?= "Execution output"

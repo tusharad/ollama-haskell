@@ -3,4 +3,5 @@ packages:
 - .
 
 extra-deps:
-  - mcp-server-0.3.0.0
+  - mcp-server-0.4.0.0
+  - mcp-protocol-0.1.0.0
