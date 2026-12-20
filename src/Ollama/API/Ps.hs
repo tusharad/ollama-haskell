@@ -24,7 +24,7 @@ import Control.Monad.IO.Class (MonadIO)
 import Data.Aeson (Value)
 import Data.Int (Int64)
 import Data.List (find)
-import Data.Maybe (isJust)
+import Data.Maybe (fromMaybe, isJust)
 import Data.Text qualified as T
 import Ollama.Client (OllamaClient)
 import Ollama.Client.Internal (request)
@@ -46,16 +46,11 @@ Matches against exact name, exact model identifier, or normalized @:latest@ tags
 -}
 matchesRunningModel :: ModelName -> RunningModel -> Bool
 matchesRunningModel target rm =
-  rmName rm == target
-    || rmModel rm == target
-    || unModelName (rmName rm) == targetWithLatest
-    || unModelName (rmModel rm) == targetWithLatest
-    || (hasLatest target && unModelName (rmName rm) == stripLatest target)
+  normalizeTag (rmName rm) == targetNorm
+    || normalizeTag (rmModel rm) == targetNorm
   where
-    targetText = unModelName target
-    targetWithLatest = if ":" `T.isInfixOf` targetText then targetText else targetText <> ":latest"
-    hasLatest m = ":latest" `T.isSuffixOf` unModelName m
-    stripLatest m = T.dropEnd 7 (unModelName m)
+    targetNorm = normalizeTag target
+    normalizeTag (ModelName m) = fromMaybe m (T.stripSuffix ":latest" m)
 
 {- | Pure helper to find a running model by name in a list of loaded running models.
 
