@@ -4,10 +4,17 @@ All notable changes to `ollama-haskell` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [PVP (Haskell Package Versioning Policy)](https://pvp.haskell.org/).
 
-## [Unreleased]
+## [0.4.4.0] - 2026-12-20
 
 ### Changed
-- Require `mcp-server` 0.4 and preserve unknown MCP content as JSON text in tool output.
+- **Model Context Protocol (`Ollama.MCP`)**:
+  - Upgraded `mcp-server` dependency bounds to `>= 0.4 && < 0.5` (addressing Stackage issue [#8241](https://github.com/commercialhaskell/stackage/issues/8241)).
+  - Preserved unknown MCP content (`ContentUnknown`) as JSON text in `mcpContentToToolOutput` and added a QuickCheck round-trip test.
+  - Updated Stack configurations and lockfiles (`stack.yaml`, `examples/stack.yaml`, `stack-nightly.yaml`, `stack-lts-24.52.yaml`, `stack-lts-23.28.yaml`, `stack-lts-22.44.yaml`, `stack-lts-21.25.yaml`) for `mcp-server-0.4.0.0`, `mcp-protocol-0.1.0.0`, and updated `crypton` dependencies.
+
+### Fixed
+- **Running Model Tag Normalization (`Ollama.API.Ps`)**:
+  - Normalized trailing `:latest` suffixes symmetrically on both `rmName` and `rmModel` in `matchesRunningModel`, fixing a falsifiable QuickCheck tag-equivalence failure when querying by `rmModel` with `:latest`.
 
 ## [0.4.3.0] - 2026-11-14
 
