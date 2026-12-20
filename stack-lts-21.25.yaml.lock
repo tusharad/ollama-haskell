@@ -19,12 +19,40 @@ packages:
   original:
     hackage: tasty-1.5.4@sha256:49f8307d78c7d6b1959d4448152858efe102ca5e9b289be082b9bf221e798084,2759
 - completed:
-    hackage: mcp-server-0.3.0.0@sha256:85d633f42bbd3110f3f55d8b02bc567a2b5fa8c11a506875a206f8ca60c0b4a3,6880
+    hackage: mcp-server-0.4.0.0@sha256:960ddaf66c994276afa3cd607dc95413a26c4aab4cde7337bed90aaa86e6c272,7706
     pantry-tree:
-      sha256: 84289c82beaa2482bde8c4094375b8713cf5fb3857a2f9ed5c97a9241ea2ad52
-      size: 8051
+      sha256: 1ad1f8aca52cd9d64ab851606895f8b756a19926439952448fe6309938870b04
+      size: 9504
   original:
-    hackage: mcp-server-0.3.0.0@sha256:85d633f42bbd3110f3f55d8b02bc567a2b5fa8c11a506875a206f8ca60c0b4a3,6880
+    hackage: mcp-server-0.4.0.0@sha256:960ddaf66c994276afa3cd607dc95413a26c4aab4cde7337bed90aaa86e6c272,7706
+- completed:
+    hackage: mcp-protocol-0.1.0.0@sha256:b2c8e2dc309443f6f5ae51d203e16da67b2652d3519b74394dea610d14df0dfc,1214
+    pantry-tree:
+      sha256: 4364e818ddb16d3ac5bcbd0b20fc799068008893d33174cf5b4c8ed0a8159db6
+      size: 467
+  original:
+    hackage: mcp-protocol-0.1.0.0@sha256:b2c8e2dc309443f6f5ae51d203e16da67b2652d3519b74394dea610d14df0dfc,1214
+- completed:
+    hackage: crypton-1.1.4@sha256:500174e81f6ad6b4c23a4e773771b934834ab3b953ef544cc6163eb952196c64,15142
+    pantry-tree:
+      sha256: 5c3b08f14c438643625daf0eb5eb079c3aefc563d55d2886de1683c78ddcc2da
+      size: 23413
+  original:
+    hackage: crypton-1.1.4
+- completed:
+    hackage: ram-0.22.1@sha256:ae1111ae126f1c89f54ff6d616d25a78db0db6e1e76e20a13d1526dc6afe37e8,2814
+    pantry-tree:
+      sha256: af7847577924b07015c1ec920c03f32b712cc5bade512923e94b5e0fa238bedd
+      size: 2285
+  original:
+    hackage: ram-0.22.1
+- completed:
+    hackage: primitive-0.9.1.0@sha256:756b222c715bc6ef5ba81fa69cdbaa20c5c53beb6f16f174b8bacc93a6d239f0,3258
+    pantry-tree:
+      sha256: f3316dce468a892930234a85193674461341e77426e7c46c82448f363367a528
+      size: 1793
+  original:
+    hackage: primitive-0.9.1.0
 - completed:
     hackage: http-types-0.12.5@sha256:cb708ff8d2001dc7bcff615350a835a6dc1b2488829acfcc6d8bc7e13d423153,2927
     pantry-tree:

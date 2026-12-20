@@ -283,3 +283,4 @@ mcpContentToToolOutput (ContentEmbeddedResource res) =
 mcpContentToToolOutput (ContentResourceLink resDef) =
   "[Resource: " <> resourceDefinitionURI resDef <> "]"
 mcpContentToToolOutput (ContentAnnotated _ inner) = mcpContentToToolOutput inner
+mcpContentToToolOutput (ContentUnknown obj) = jsonValueToText (Object obj)
