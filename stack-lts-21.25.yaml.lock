@@ -40,6 +40,13 @@ packages:
   original:
     hackage: crypton-1.1.4
 - completed:
+    hackage: base16-1.0@sha256:74af745569714e509dcee1a42d46f952541b120de3fcd5d1724dc83e4e458bb5,2617
+    pantry-tree:
+      sha256: 8aa3919af0bc4479a038d7c745435c536862f908157b581b83fd388f6b63a142
+      size: 1457
+  original:
+    hackage: base16-1.0@sha256:74af745569714e509dcee1a42d46f952541b120de3fcd5d1724dc83e4e458bb5,2617
+- completed:
     hackage: ram-0.22.1@sha256:ae1111ae126f1c89f54ff6d616d25a78db0db6e1e76e20a13d1526dc6afe37e8,2814
     pantry-tree:
       sha256: af7847577924b07015c1ec920c03f32b712cc5bade512923e94b5e0fa238bedd
