@@ -9,8 +9,8 @@ Read this fully before making any change. Update it when architectural decisions
 
 `ollama-haskell` is an industry-grade, type-safe Haskell client library for the [Ollama](https://ollama.com) local and cloud LLM engine.
 
-**Current state**: Released through `v0.4.2.0`, currently stabilizing `v0.4.3.0`.
-**Active target**: `v0.4.3.0` (Stream error propagation & accumulators, Ollama Cloud Web Grounding, VRAM lifecycle management, type-safe structured outputs, and autonomous multi-turn tool loops).
+**Current state**: Released through `v0.4.4.0` (`mcp-server` 0.4 compatibility).
+**Previous release target**: `v0.4.3.0` (Stream error propagation & accumulators, Ollama Cloud Web Grounding, VRAM lifecycle management, type-safe structured outputs, and autonomous multi-turn tool loops).
 
 The `v0.4.3.0` product roadmap and user stories live at:
 `wiki/user-stories-0.4.3.0.md` (or the `roadmap-0.4.3.0` artifact).
@@ -100,7 +100,7 @@ src/
     Error.hs                   -- Typed OllamaError (HttpError, ApiError, DecodeError, StreamError, etc.)
     Streaming.hs               -- HasDone typeclass, accumulateStream combinators
     Testing.hs                 -- Deterministic mock clients (newMockClient, newMockClientSequence)
-    MCP.hs                     -- Model Context Protocol bridge (mcp-server >= 0.3)
+    MCP.hs                     -- Model Context Protocol bridge (mcp-server >= 0.4)
     Types/
       Common.hs                -- ModelName, Duration, Think, Logprob, Base64Image
       Format.hs                -- Format, SchemaFormat, JsonFormat
